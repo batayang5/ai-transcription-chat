@@ -129,3 +129,4 @@ models/
 *.pt
 *.bin
 *.onnxnode_modules/  dist/  *.log  .env  meilisearch_data/  uploads/ 
+meilisearch.exe  *.exe 
