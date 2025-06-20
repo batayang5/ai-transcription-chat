@@ -128,4 +128,4 @@ logs/
 models/
 *.pt
 *.bin
-*.onnx
+*.onnxnode_modules/  dist/  *.log  .env  meilisearch_data/  uploads/ 
