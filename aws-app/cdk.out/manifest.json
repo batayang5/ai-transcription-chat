@@ -1,0 +1,367 @@
+{
+  "version": "44.0.0",
+  "artifacts": {
+    "YouTubeTranscriptionStorage.assets": {
+      "type": "cdk:asset-manifest",
+      "properties": {
+        "file": "YouTubeTranscriptionStorage.assets.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+      }
+    },
+    "YouTubeTranscriptionStorage": {
+      "type": "aws:cloudformation:stack",
+      "environment": "aws://288761726519/us-east-1",
+      "properties": {
+        "templateFile": "YouTubeTranscriptionStorage.template.json",
+        "terminationProtection": false,
+        "validateOnSynth": false,
+        "assumeRoleArn": "arn:${AWS::Partition}:iam::288761726519:role/cdk-hnb659fds-deploy-role-288761726519-us-east-1",
+        "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::288761726519:role/cdk-hnb659fds-cfn-exec-role-288761726519-us-east-1",
+        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-288761726519-us-east-1/1d2e870abfff58281dff41fd29c17fa1f4d0f451f51c3c2e3456187a609966d8.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version",
+        "additionalDependencies": [
+          "YouTubeTranscriptionStorage.assets"
+        ],
+        "lookupRole": {
+          "arn": "arn:${AWS::Partition}:iam::288761726519:role/cdk-hnb659fds-lookup-role-288761726519-us-east-1",
+          "requiresBootstrapStackVersion": 8,
+          "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+        }
+      },
+      "dependencies": [
+        "YouTubeTranscriptionStorage.assets"
+      ],
+      "metadata": {
+        "/YouTubeTranscriptionStorage/BucketName": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "BucketName"
+          }
+        ],
+        "/YouTubeTranscriptionStorage/CDKMetadata/Default": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CDKMetadata"
+          }
+        ],
+        "/YouTubeTranscriptionStorage/BootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "BootstrapVersion"
+          }
+        ],
+        "/YouTubeTranscriptionStorage/CheckBootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CheckBootstrapVersion"
+          }
+        ]
+      },
+      "displayName": "YouTubeTranscriptionStorage"
+    },
+    "YouTubeTranscription.assets": {
+      "type": "cdk:asset-manifest",
+      "properties": {
+        "file": "YouTubeTranscription.assets.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+      }
+    },
+    "YouTubeTranscription": {
+      "type": "aws:cloudformation:stack",
+      "environment": "aws://288761726519/us-east-1",
+      "properties": {
+        "templateFile": "YouTubeTranscription.template.json",
+        "terminationProtection": false,
+        "validateOnSynth": false,
+        "assumeRoleArn": "arn:${AWS::Partition}:iam::288761726519:role/cdk-hnb659fds-deploy-role-288761726519-us-east-1",
+        "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::288761726519:role/cdk-hnb659fds-cfn-exec-role-288761726519-us-east-1",
+        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-288761726519-us-east-1/3294c56be59fc70cf19848f80a383ea4cfaebc28f903db8d3c6f62603b609288.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version",
+        "additionalDependencies": [
+          "YouTubeTranscription.assets"
+        ],
+        "lookupRole": {
+          "arn": "arn:${AWS::Partition}:iam::288761726519:role/cdk-hnb659fds-lookup-role-288761726519-us-east-1",
+          "requiresBootstrapStackVersion": 8,
+          "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+        }
+      },
+      "dependencies": [
+        "YouTubeTranscription.assets"
+      ],
+      "metadata": {
+        "/YouTubeTranscription/TranscriptionFunction/ServiceRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TranscriptionFunctionServiceRoleED1A777A"
+          }
+        ],
+        "/YouTubeTranscription/TranscriptionFunction/ServiceRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TranscriptionFunctionServiceRoleDefaultPolicyF090F888"
+          }
+        ],
+        "/YouTubeTranscription/TranscriptionFunction/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TranscriptionFunctionC505B01E"
+          }
+        ],
+        "/YouTubeTranscription/ChatFunction/ServiceRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ChatFunctionServiceRole544D50A9"
+          }
+        ],
+        "/YouTubeTranscription/ChatFunction/ServiceRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ChatFunctionServiceRoleDefaultPolicy8AB4563A"
+          }
+        ],
+        "/YouTubeTranscription/ChatFunction/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ChatFunction3D7C447E"
+          }
+        ],
+        "/YouTubeTranscription/TranscriptionFunctionArn": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TranscriptionFunctionArn"
+          }
+        ],
+        "/YouTubeTranscription/ChatFunctionArn": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ChatFunctionArn"
+          }
+        ],
+        "/YouTubeTranscription/CDKMetadata/Default": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CDKMetadata"
+          }
+        ],
+        "/YouTubeTranscription/Exports/Output{\"Fn::GetAtt\":[\"TranscriptionFunctionC505B01E\",\"Arn\"]}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExportsOutputFnGetAttTranscriptionFunctionC505B01EArn32694FD4"
+          }
+        ],
+        "/YouTubeTranscription/Exports/Output{\"Fn::GetAtt\":[\"ChatFunction3D7C447E\",\"Arn\"]}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExportsOutputFnGetAttChatFunction3D7C447EArn52D22D75"
+          }
+        ],
+        "/YouTubeTranscription/BootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "BootstrapVersion"
+          }
+        ],
+        "/YouTubeTranscription/CheckBootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CheckBootstrapVersion"
+          }
+        ]
+      },
+      "displayName": "YouTubeTranscription"
+    },
+    "YouTubeTranscriptionApi.assets": {
+      "type": "cdk:asset-manifest",
+      "properties": {
+        "file": "YouTubeTranscriptionApi.assets.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+      }
+    },
+    "YouTubeTranscriptionApi": {
+      "type": "aws:cloudformation:stack",
+      "environment": "aws://288761726519/us-east-1",
+      "properties": {
+        "templateFile": "YouTubeTranscriptionApi.template.json",
+        "terminationProtection": false,
+        "validateOnSynth": false,
+        "assumeRoleArn": "arn:${AWS::Partition}:iam::288761726519:role/cdk-hnb659fds-deploy-role-288761726519-us-east-1",
+        "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::288761726519:role/cdk-hnb659fds-cfn-exec-role-288761726519-us-east-1",
+        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-288761726519-us-east-1/3aa3840edc3490c53561b0a5bb11407392795fc46f5fe19022c0a7485c982b8c.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version",
+        "additionalDependencies": [
+          "YouTubeTranscriptionApi.assets"
+        ],
+        "lookupRole": {
+          "arn": "arn:${AWS::Partition}:iam::288761726519:role/cdk-hnb659fds-lookup-role-288761726519-us-east-1",
+          "requiresBootstrapStackVersion": 8,
+          "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+        }
+      },
+      "dependencies": [
+        "YouTubeTranscription",
+        "YouTubeTranscriptionApi.assets"
+      ],
+      "metadata": {
+        "/YouTubeTranscriptionApi/TranscriptionApi/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TranscriptionApi516B1D44"
+          }
+        ],
+        "/YouTubeTranscriptionApi/TranscriptionApi/Deployment/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TranscriptionApiDeploymentA461019Bf6238a7512d015c316c84333f087ad10"
+          }
+        ],
+        "/YouTubeTranscriptionApi/TranscriptionApi/DeploymentStage.prod/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TranscriptionApiDeploymentStageprodB62236FB"
+          }
+        ],
+        "/YouTubeTranscriptionApi/TranscriptionApi/Endpoint": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TranscriptionApiEndpoint95B91254"
+          }
+        ],
+        "/YouTubeTranscriptionApi/TranscriptionApi/Default/OPTIONS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TranscriptionApiOPTIONS2FB1900D"
+          }
+        ],
+        "/YouTubeTranscriptionApi/TranscriptionApi/Default/transcription/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TranscriptionApitranscription073F84D3"
+          }
+        ],
+        "/YouTubeTranscriptionApi/TranscriptionApi/Default/transcription/OPTIONS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TranscriptionApitranscriptionOPTIONS475D6E8F"
+          }
+        ],
+        "/YouTubeTranscriptionApi/TranscriptionApi/Default/transcription/youtube/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TranscriptionApitranscriptionyoutubeE5359DC7"
+          }
+        ],
+        "/YouTubeTranscriptionApi/TranscriptionApi/Default/transcription/youtube/OPTIONS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TranscriptionApitranscriptionyoutubeOPTIONS87EFF03A"
+          }
+        ],
+        "/YouTubeTranscriptionApi/TranscriptionApi/Default/transcription/youtube/POST/ApiPermission.YouTubeTranscriptionApi837FA165.POST..transcription.youtube": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TranscriptionApitranscriptionyoutubePOSTApiPermissionYouTubeTranscriptionApi837FA165POSTtranscriptionyoutubeC4DCC4CA"
+          }
+        ],
+        "/YouTubeTranscriptionApi/TranscriptionApi/Default/transcription/youtube/POST/ApiPermission.Test.YouTubeTranscriptionApi837FA165.POST..transcription.youtube": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TranscriptionApitranscriptionyoutubePOSTApiPermissionTestYouTubeTranscriptionApi837FA165POSTtranscriptionyoutube0C09D041"
+          }
+        ],
+        "/YouTubeTranscriptionApi/TranscriptionApi/Default/transcription/youtube/POST/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TranscriptionApitranscriptionyoutubePOST6543A0D1"
+          }
+        ],
+        "/YouTubeTranscriptionApi/TranscriptionApi/Default/chat/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TranscriptionApichat4CD11254"
+          }
+        ],
+        "/YouTubeTranscriptionApi/TranscriptionApi/Default/chat/OPTIONS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TranscriptionApichatOPTIONS89DAA97C"
+          }
+        ],
+        "/YouTubeTranscriptionApi/TranscriptionApi/Default/chat/POST/ApiPermission.YouTubeTranscriptionApi837FA165.POST..chat": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TranscriptionApichatPOSTApiPermissionYouTubeTranscriptionApi837FA165POSTchat0AE59C27"
+          }
+        ],
+        "/YouTubeTranscriptionApi/TranscriptionApi/Default/chat/POST/ApiPermission.Test.YouTubeTranscriptionApi837FA165.POST..chat": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TranscriptionApichatPOSTApiPermissionTestYouTubeTranscriptionApi837FA165POSTchatAAABC79B"
+          }
+        ],
+        "/YouTubeTranscriptionApi/TranscriptionApi/Default/chat/POST/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TranscriptionApichatPOST24595BA4"
+          }
+        ],
+        "/YouTubeTranscriptionApi/TranscriptionApi/UsagePlan/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TranscriptionApiUsagePlan32630DD8"
+          }
+        ],
+        "/YouTubeTranscriptionApi/TranscriptionApi/UsagePlan/UsagePlanKeyResource:YouTubeTranscriptionApiApiKeyA4C45776": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TranscriptionApiUsagePlanUsagePlanKeyResourceYouTubeTranscriptionApiApiKeyA4C45776A94FFC4E"
+          }
+        ],
+        "/YouTubeTranscriptionApi/TranscriptionApi/ApiKey/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TranscriptionApiApiKey34E453CF"
+          }
+        ],
+        "/YouTubeTranscriptionApi/ApiUrl": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiUrl"
+          }
+        ],
+        "/YouTubeTranscriptionApi/CDKMetadata/Default": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CDKMetadata"
+          }
+        ],
+        "/YouTubeTranscriptionApi/BootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "BootstrapVersion"
+          }
+        ],
+        "/YouTubeTranscriptionApi/CheckBootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CheckBootstrapVersion"
+          }
+        ]
+      },
+      "displayName": "YouTubeTranscriptionApi"
+    },
+    "Tree": {
+      "type": "cdk:tree",
+      "properties": {
+        "file": "tree.json"
+      }
+    }
+  },
+  "minimumCliVersion": "2.1019.0"
+}

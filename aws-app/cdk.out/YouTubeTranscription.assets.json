@@ -1,0 +1,36 @@
+{
+  "version": "44.0.0",
+  "files": {
+    "d47d3d7c26d4a8b57c4015b9ab38e4c2f58c722a3aa3ab25df92fade6bcedaf1": {
+      "displayName": "TranscriptionFunction/Code",
+      "source": {
+        "path": "asset.d47d3d7c26d4a8b57c4015b9ab38e4c2f58c722a3aa3ab25df92fade6bcedaf1",
+        "packaging": "zip"
+      },
+      "destinations": {
+        "288761726519-us-east-1": {
+          "bucketName": "cdk-hnb659fds-assets-288761726519-us-east-1",
+          "objectKey": "d47d3d7c26d4a8b57c4015b9ab38e4c2f58c722a3aa3ab25df92fade6bcedaf1.zip",
+          "region": "us-east-1",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::288761726519:role/cdk-hnb659fds-file-publishing-role-288761726519-us-east-1"
+        }
+      }
+    },
+    "3294c56be59fc70cf19848f80a383ea4cfaebc28f903db8d3c6f62603b609288": {
+      "displayName": "YouTubeTranscription Template",
+      "source": {
+        "path": "YouTubeTranscription.template.json",
+        "packaging": "file"
+      },
+      "destinations": {
+        "288761726519-us-east-1": {
+          "bucketName": "cdk-hnb659fds-assets-288761726519-us-east-1",
+          "objectKey": "3294c56be59fc70cf19848f80a383ea4cfaebc28f903db8d3c6f62603b609288.json",
+          "region": "us-east-1",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::288761726519:role/cdk-hnb659fds-file-publishing-role-288761726519-us-east-1"
+        }
+      }
+    }
+  },
+  "dockerImages": {}
+}

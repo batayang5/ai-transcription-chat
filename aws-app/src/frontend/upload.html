@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ファイルアップロード - AI文字起こし＆チャットアシスタント</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .drop-zone {
+      border: 2px dashed #0d6efd;
+      border-radius: 5px;
+      padding: 25px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .drop-zone:hover {
+      background-color: rgba(13, 110, 253, 0.05);
+    }
+    .drop-zone.dragover {
+      background-color: rgba(13, 110, 253, 0.1);
+      border-color: #0b5ed7;
+    }
+    .file-item {
+      display: flex;
+      align-items: center;
+      padding: 10px;
+      border: 1px solid #dee2e6;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+    .file-icon {
+      font-size: 24px;
+      margin-right: 15px;
+    }
+    .file-info {
+      flex-grow: 1;
+    }
+    .file-name {
+      font-weight: 500;
+      margin-bottom: 3px;
+    }
+    .file-size {
+      font-size: 12px;
+      color: #6c757d;
+    }
+    .file-actions {
+      display: flex;
+      gap: 5px;
+    }
+    .progress {
+      height: 5px;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container-fluid">
+    <div class="row">
+      <!-- サイドバー -->
+      <div class="col-md-3 col-lg-2 sidebar">
+        <div class="d-flex flex-column p-3 text-white">
+          <a href="/" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-white text-decoration-none">
+            <i class="bi bi-robot me-2"></i>
+            <span class="fs-4">AI Assistant</span>
+          </a>
+          <hr>
+          <ul class="nav nav-pills flex-column mb-auto">
+            <li class="nav-item">
+              <a href="index.html" class="nav-link text-white" id="nav-home">
+                <i class="bi bi-house-door me-2"></i>
+                ホーム
+              </a>
+            </li>
+            <li>
+              <a href="index.html#transcribe-section" class="nav-link text-white" id="nav-transcribe">
+                <i class="bi bi-mic me-2"></i>
+                文字起こし
+              </a>
+            </li>
+            <li>
+              <a href="index.html#chat-section" class="nav-link text-white" id="nav-chat">
+                <i class="bi bi-chat-dots me-2"></i>
+                チャット
+              </a>
+            </li>
+            <li>
+              <a href="#" class="nav-link active" id="nav-upload">
+                <i class="bi bi-cloud-upload me-2"></i>
+                アップロード
+              </a>
+            </li>
+            <li>
+              <a href="knowledge-view.html" class="nav-link text-white" id="nav-knowledge">
+                <i class="bi bi-book me-2"></i>
+                知識ベース
+              </a>
+            </li>
+            <li>
+              <a href="bedrock-settings.html" class="nav-link text-white" id="nav-bedrock-settings">
+                <i class="bi bi-cloud me-2"></i>
+                Bedrock設定
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- メインコンテンツ -->
+      <div class="col-md-9 col-lg-10 main-content">
+        <div class="container py-4">
+          <h1 class="mb-4"><i class="bi bi-cloud-upload"></i> ファイルアップロード</h1>
+          
+          <div class="row">
+            <div class="col-md-8">
+              <div class="card mb-4">
+                <div class="card-body">
+                  <h5 class="card-title">ファイルをアップロード</h5>
+                  <p class="card-text">文字起こしを行うファイルをアップロードしてください。</p>
+                  
+                  <div class="drop-zone mb-3" id="drop-zone">
+                    <div class="drop-zone-prompt">
+                      <i class="bi bi-cloud-arrow-up display-4"></i>
+                      <p class="mt-3">ファイルをドラッグ＆ドロップするか、クリックして選択</p>
+                      <p class="text-muted small">対応形式: MP3, MP4, WAV, PDF, DOC, DOCX, TXT など</p>
+                    </div>
+                    <input type="file" id="file-input" class="d-none" accept="audio/*,video/*,.pdf,.doc,.docx,.txt" multiple>
+                  </div>
+                  
+                  <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                    <button class="btn btn-primary" id="upload-btn" disabled>
+                      <i class="bi bi-upload"></i> アップロード
+                    </button>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="card mb-4">
+                <div class="card-body">
+                  <h5 class="card-title">YouTube URLを処理</h5>
+                  <p class="card-text">YouTube動画のURLを入力して文字起こしを行います。</p>
+                  
+                  <div class="input-group mb-3">
+                    <input type="text" class="form-control" id="youtube-url" placeholder="https://www.youtube.com/watch?v=...">
+                    <button class="btn btn-primary" id="process-youtube-btn">
+                      <i class="bi bi-play-btn"></i> 処理
+                    </button>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="card mb-4">
+                <div class="card-body">
+                  <h5 class="card-title">URLリストを処理</h5>
+                  <p class="card-text">複数のURLを一括で処理します。1行に1つのURLを入力してください。</p>
+                  
+                  <textarea class="form-control mb-3" id="url-list" rows="5" placeholder="https://www.youtube.com/watch?v=..."></textarea>
+                  
+                  <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                    <button class="btn btn-primary" id="process-url-list-btn">
+                      <i class="bi bi-list-ul"></i> 一括処理
+                    </button>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="card">
+                <div class="card-body">
+                  <h5 class="card-title">アップロードリスト</h5>
+                  <div id="file-list" class="mt-3">
+                    <!-- ファイルリストがここに表示されます -->
+                    <div class="text-center text-muted py-3" id="empty-message">
+                      アップロードするファイルがありません
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="col-md-4">
+              <div class="card mb-4">
+                <div class="card-body">
+                  <h5 class="card-title">設定</h5>
+                  
+                  <div class="mb-3">
+                    <label for="language-select" class="form-label">言語</label>
+                    <select class="form-select" id="language-select">
+                      <option value="ja-JP" selected>日本語</option>
+                      <option value="en-US">英語（米国）</option>
+                      <option value="en-GB">英語（英国）</option>
+                      <option value="zh-CN">中国語（簡体字）</option>
+                      <option value="ko-KR">韓国語</option>
+                      <option value="fr-FR">フランス語</option>
+                      <option value="de-DE">ドイツ語</option>
+                      <option value="es-ES">スペイン語</option>
+                      <option value="it-IT">イタリア語</option>
+                    </select>
+                  </div>
+                  
+                  <div class="mb-3">
+                    <label for="quality-select" class="form-label">品質</label>
+                    <select class="form-select" id="quality-select">
+                      <option value="low">低（高速）</option>
+                      <option value="standard" selected>標準</option>
+                      <option value="high">高（話者分離あり）</option>
+                    </select>
+                  </div>
+                  
+                  <div class="form-check mb-3">
+                    <input class="form-check-input" type="checkbox" id="auto-transcribe" checked>
+                    <label class="form-check-label" for="auto-transcribe">
+                      アップロード後に自動で文字起こしを開始
+                    </label>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="card mb-4">
+                <div class="card-body">
+                  <h5 class="card-title">Meilisearch設定</h5>
+                  
+                  <div class="mb-3">
+                    <label for="meilisearch-host" class="form-label">ホスト</label>
+                    <input type="text" class="form-control" id="meilisearch-host" value="http://localhost:7700">
+                  </div>
+                  
+                  <div class="mb-3">
+                    <label for="meilisearch-api-key" class="form-label">APIキー</label>
+                    <input type="password" class="form-control" id="meilisearch-api-key">
+                  </div>
+                  
+                  <div class="d-grid">
+                    <button class="btn btn-outline-primary" id="test-meilisearch-btn">
+                      <i class="bi bi-check-circle"></i> 接続テスト
+                    </button>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="card">
+                <div class="card-body">
+                  <h5 class="card-title">ヘルプ</h5>
+                  <p class="card-text">対応しているファイル形式:</p>
+                  <ul class="small">
+                    <li><strong>音声</strong>: MP3, WAV, M4A, AAC, FLAC</li>
+                    <li><strong>動画</strong>: MP4, MOV, AVI, WMV</li>
+                    <li><strong>ドキュメント</strong>: PDF, DOC, DOCX, TXT</li>
+                  </ul>
+                  <p class="card-text small">最大ファイルサイズ: 500MB</p>
+                  <p class="card-text small">長い音声/動画ファイルの場合は、処理に時間がかかることがあります。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- アラートモーダル -->
+  <div class="modal fade" id="alert-modal" tabindex="-1" aria-labelledby="alert-modal-label" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="alert-modal-label">通知</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="alert-modal-body">
+          <!-- アラートメッセージがここに表示されます -->
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-primary" data-bs-dismiss="modal">OK</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="meilisearch-client.js"></script>
+  <script src="upload-handler.js"></script>
+  <script src="upload-integration.js"></script>
+</body>
+</html>

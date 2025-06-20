@@ -1,0 +1,19 @@
+FROM node:18-alpine
+
+WORKDIR /app
+
+# パッケージファイルをコピー
+COPY web-package.json ./package.json
+COPY package-lock.json ./package-lock.json
+
+# 依存関係をインストール
+RUN npm install
+
+# アプリケーションファイルをコピー
+COPY . .
+
+# ポートを公開
+EXPOSE 3005
+
+# アプリケーションを起動
+CMD ["npm", "start"]

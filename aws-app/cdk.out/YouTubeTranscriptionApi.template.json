@@ -1,0 +1,592 @@
+{
+ "Resources": {
+  "TranscriptionApi516B1D44": {
+   "Type": "AWS::ApiGateway::RestApi",
+   "Properties": {
+    "Description": "API for YouTube transcription and RAG chat",
+    "Name": "YouTube Transcription API"
+   },
+   "Metadata": {
+    "aws:cdk:path": "YouTubeTranscriptionApi/TranscriptionApi/Resource"
+   }
+  },
+  "TranscriptionApiDeploymentA461019Bf6238a7512d015c316c84333f087ad10": {
+   "Type": "AWS::ApiGateway::Deployment",
+   "Properties": {
+    "Description": "API for YouTube transcription and RAG chat",
+    "RestApiId": {
+     "Ref": "TranscriptionApi516B1D44"
+    }
+   },
+   "DependsOn": [
+    "TranscriptionApichatOPTIONS89DAA97C",
+    "TranscriptionApichatPOST24595BA4",
+    "TranscriptionApichat4CD11254",
+    "TranscriptionApiOPTIONS2FB1900D",
+    "TranscriptionApitranscriptionOPTIONS475D6E8F",
+    "TranscriptionApitranscription073F84D3",
+    "TranscriptionApitranscriptionyoutubeOPTIONS87EFF03A",
+    "TranscriptionApitranscriptionyoutubePOST6543A0D1",
+    "TranscriptionApitranscriptionyoutubeE5359DC7"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "YouTubeTranscriptionApi/TranscriptionApi/Deployment/Resource"
+   }
+  },
+  "TranscriptionApiDeploymentStageprodB62236FB": {
+   "Type": "AWS::ApiGateway::Stage",
+   "Properties": {
+    "DeploymentId": {
+     "Ref": "TranscriptionApiDeploymentA461019Bf6238a7512d015c316c84333f087ad10"
+    },
+    "RestApiId": {
+     "Ref": "TranscriptionApi516B1D44"
+    },
+    "StageName": "prod"
+   },
+   "Metadata": {
+    "aws:cdk:path": "YouTubeTranscriptionApi/TranscriptionApi/DeploymentStage.prod/Resource"
+   }
+  },
+  "TranscriptionApiOPTIONS2FB1900D": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,Authorization'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Fn::GetAtt": [
+      "TranscriptionApi516B1D44",
+      "RootResourceId"
+     ]
+    },
+    "RestApiId": {
+     "Ref": "TranscriptionApi516B1D44"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "YouTubeTranscriptionApi/TranscriptionApi/Default/OPTIONS/Resource"
+   }
+  },
+  "TranscriptionApitranscription073F84D3": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Fn::GetAtt": [
+      "TranscriptionApi516B1D44",
+      "RootResourceId"
+     ]
+    },
+    "PathPart": "transcription",
+    "RestApiId": {
+     "Ref": "TranscriptionApi516B1D44"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "YouTubeTranscriptionApi/TranscriptionApi/Default/transcription/Resource"
+   }
+  },
+  "TranscriptionApitranscriptionOPTIONS475D6E8F": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,Authorization'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "TranscriptionApitranscription073F84D3"
+    },
+    "RestApiId": {
+     "Ref": "TranscriptionApi516B1D44"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "YouTubeTranscriptionApi/TranscriptionApi/Default/transcription/OPTIONS/Resource"
+   }
+  },
+  "TranscriptionApitranscriptionyoutubeE5359DC7": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "TranscriptionApitranscription073F84D3"
+    },
+    "PathPart": "youtube",
+    "RestApiId": {
+     "Ref": "TranscriptionApi516B1D44"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "YouTubeTranscriptionApi/TranscriptionApi/Default/transcription/youtube/Resource"
+   }
+  },
+  "TranscriptionApitranscriptionyoutubeOPTIONS87EFF03A": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,Authorization'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "TranscriptionApitranscriptionyoutubeE5359DC7"
+    },
+    "RestApiId": {
+     "Ref": "TranscriptionApi516B1D44"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "YouTubeTranscriptionApi/TranscriptionApi/Default/transcription/youtube/OPTIONS/Resource"
+   }
+  },
+  "TranscriptionApitranscriptionyoutubePOSTApiPermissionYouTubeTranscriptionApi837FA165POSTtranscriptionyoutubeC4DCC4CA": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::ImportValue": "YouTubeTranscription:ExportsOutputFnGetAttTranscriptionFunctionC505B01EArn32694FD4"
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:288761726519:",
+       {
+        "Ref": "TranscriptionApi516B1D44"
+       },
+       "/",
+       {
+        "Ref": "TranscriptionApiDeploymentStageprodB62236FB"
+       },
+       "/POST/transcription/youtube"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "YouTubeTranscriptionApi/TranscriptionApi/Default/transcription/youtube/POST/ApiPermission.YouTubeTranscriptionApi837FA165.POST..transcription.youtube"
+   }
+  },
+  "TranscriptionApitranscriptionyoutubePOSTApiPermissionTestYouTubeTranscriptionApi837FA165POSTtranscriptionyoutube0C09D041": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::ImportValue": "YouTubeTranscription:ExportsOutputFnGetAttTranscriptionFunctionC505B01EArn32694FD4"
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:288761726519:",
+       {
+        "Ref": "TranscriptionApi516B1D44"
+       },
+       "/test-invoke-stage/POST/transcription/youtube"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "YouTubeTranscriptionApi/TranscriptionApi/Default/transcription/youtube/POST/ApiPermission.Test.YouTubeTranscriptionApi837FA165.POST..transcription.youtube"
+   }
+  },
+  "TranscriptionApitranscriptionyoutubePOST6543A0D1": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "POST",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::ImportValue": "YouTubeTranscription:ExportsOutputFnGetAttTranscriptionFunctionC505B01EArn32694FD4"
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "TranscriptionApitranscriptionyoutubeE5359DC7"
+    },
+    "RestApiId": {
+     "Ref": "TranscriptionApi516B1D44"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "YouTubeTranscriptionApi/TranscriptionApi/Default/transcription/youtube/POST/Resource"
+   }
+  },
+  "TranscriptionApichat4CD11254": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Fn::GetAtt": [
+      "TranscriptionApi516B1D44",
+      "RootResourceId"
+     ]
+    },
+    "PathPart": "chat",
+    "RestApiId": {
+     "Ref": "TranscriptionApi516B1D44"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "YouTubeTranscriptionApi/TranscriptionApi/Default/chat/Resource"
+   }
+  },
+  "TranscriptionApichatOPTIONS89DAA97C": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,Authorization'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "TranscriptionApichat4CD11254"
+    },
+    "RestApiId": {
+     "Ref": "TranscriptionApi516B1D44"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "YouTubeTranscriptionApi/TranscriptionApi/Default/chat/OPTIONS/Resource"
+   }
+  },
+  "TranscriptionApichatPOSTApiPermissionYouTubeTranscriptionApi837FA165POSTchat0AE59C27": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::ImportValue": "YouTubeTranscription:ExportsOutputFnGetAttChatFunction3D7C447EArn52D22D75"
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:288761726519:",
+       {
+        "Ref": "TranscriptionApi516B1D44"
+       },
+       "/",
+       {
+        "Ref": "TranscriptionApiDeploymentStageprodB62236FB"
+       },
+       "/POST/chat"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "YouTubeTranscriptionApi/TranscriptionApi/Default/chat/POST/ApiPermission.YouTubeTranscriptionApi837FA165.POST..chat"
+   }
+  },
+  "TranscriptionApichatPOSTApiPermissionTestYouTubeTranscriptionApi837FA165POSTchatAAABC79B": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::ImportValue": "YouTubeTranscription:ExportsOutputFnGetAttChatFunction3D7C447EArn52D22D75"
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:288761726519:",
+       {
+        "Ref": "TranscriptionApi516B1D44"
+       },
+       "/test-invoke-stage/POST/chat"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "YouTubeTranscriptionApi/TranscriptionApi/Default/chat/POST/ApiPermission.Test.YouTubeTranscriptionApi837FA165.POST..chat"
+   }
+  },
+  "TranscriptionApichatPOST24595BA4": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "POST",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::ImportValue": "YouTubeTranscription:ExportsOutputFnGetAttChatFunction3D7C447EArn52D22D75"
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "TranscriptionApichat4CD11254"
+    },
+    "RestApiId": {
+     "Ref": "TranscriptionApi516B1D44"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "YouTubeTranscriptionApi/TranscriptionApi/Default/chat/POST/Resource"
+   }
+  },
+  "TranscriptionApiUsagePlan32630DD8": {
+   "Type": "AWS::ApiGateway::UsagePlan",
+   "Properties": {
+    "Description": "Free tier usage plan",
+    "Quota": {
+     "Limit": 1000,
+     "Period": "DAY"
+    },
+    "Throttle": {
+     "BurstLimit": 20,
+     "RateLimit": 10
+    },
+    "UsagePlanName": "Free Tier"
+   },
+   "Metadata": {
+    "aws:cdk:path": "YouTubeTranscriptionApi/TranscriptionApi/UsagePlan/Resource"
+   }
+  },
+  "TranscriptionApiUsagePlanUsagePlanKeyResourceYouTubeTranscriptionApiApiKeyA4C45776A94FFC4E": {
+   "Type": "AWS::ApiGateway::UsagePlanKey",
+   "Properties": {
+    "KeyId": {
+     "Ref": "TranscriptionApiApiKey34E453CF"
+    },
+    "KeyType": "API_KEY",
+    "UsagePlanId": {
+     "Ref": "TranscriptionApiUsagePlan32630DD8"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "YouTubeTranscriptionApi/TranscriptionApi/UsagePlan/UsagePlanKeyResource:YouTubeTranscriptionApiApiKeyA4C45776"
+   }
+  },
+  "TranscriptionApiApiKey34E453CF": {
+   "Type": "AWS::ApiGateway::ApiKey",
+   "Properties": {
+    "Enabled": true,
+    "StageKeys": [
+     {
+      "RestApiId": {
+       "Ref": "TranscriptionApi516B1D44"
+      },
+      "StageName": {
+       "Ref": "TranscriptionApiDeploymentStageprodB62236FB"
+      }
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "YouTubeTranscriptionApi/TranscriptionApi/ApiKey/Resource"
+   }
+  },
+  "CDKMetadata": {
+   "Type": "AWS::CDK::Metadata",
+   "Properties": {
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/22MwQ6CQAxEv8X7UpGDd8WbMRqMZ1OhYBV2N7RICOHfzQZNPHiaN2+aJpDEK4gX2EuUF8+o5huMZ8X8abCX64ieK1TqcYAxI9GNZ5OW9os78rUbGrIa7E87K1YU3AwZievanLYoZA6kd1eE8UPf9fN55otgRacabbD/y54Gs/EcIi3tTJOpsbkVCGlpT9Q2LMLOTuHg2KnvdDLWFQQPWb6SBFZriBcPYY7azio3BNmcb2NKGuMZAQAA"
+   },
+   "Metadata": {
+    "aws:cdk:path": "YouTubeTranscriptionApi/CDKMetadata/Default"
+   }
+  }
+ },
+ "Outputs": {
+  "TranscriptionApiEndpoint95B91254": {
+   "Value": {
+    "Fn::Join": [
+     "",
+     [
+      "https://",
+      {
+       "Ref": "TranscriptionApi516B1D44"
+      },
+      ".execute-api.us-east-1.",
+      {
+       "Ref": "AWS::URLSuffix"
+      },
+      "/",
+      {
+       "Ref": "TranscriptionApiDeploymentStageprodB62236FB"
+      },
+      "/"
+     ]
+    ]
+   }
+  },
+  "ApiUrl": {
+   "Description": "The URL of the API Gateway",
+   "Value": {
+    "Fn::Join": [
+     "",
+     [
+      "https://",
+      {
+       "Ref": "TranscriptionApi516B1D44"
+      },
+      ".execute-api.us-east-1.",
+      {
+       "Ref": "AWS::URLSuffix"
+      },
+      "/",
+      {
+       "Ref": "TranscriptionApiDeploymentStageprodB62236FB"
+      },
+      "/"
+     ]
+    ]
+   }
+  }
+ },
+ "Parameters": {
+  "BootstrapVersion": {
+   "Type": "AWS::SSM::Parameter::Value<String>",
+   "Default": "/cdk-bootstrap/hnb659fds/version",
+   "Description": "Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]"
+  }
+ },
+ "Rules": {
+  "CheckBootstrapVersion": {
+   "Assertions": [
+    {
+     "Assert": {
+      "Fn::Not": [
+       {
+        "Fn::Contains": [
+         [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         {
+          "Ref": "BootstrapVersion"
+         }
+        ]
+       }
+      ]
+     },
+     "AssertDescription": "CDK bootstrap stack version 6 required. Please run 'cdk bootstrap' with a recent version of the CDK CLI."
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,16 @@
+FROM electronuserland/builder:wine
+
+WORKDIR /app
+
+# パッケージファイルをコピー
+COPY package.json ./
+COPY package-lock.json ./
+
+# 依存関係をインストール
+RUN npm install
+
+# アプリケーションファイルをコピー
+COPY . .
+
+# ビルドコマンド
+CMD ["npm", "run", "build"]

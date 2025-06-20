@@ -1,0 +1,19 @@
+{
+  "name": "youtube-transcription",
+  "version": "1.0.0",
+  "description": "YouTube transcription and RAG chat application",
+  "private": true,
+  "workspaces": [
+    "core",
+    "onpremise-app",
+    "aws-app"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "test": "npm run test --workspaces",
+    "lint": "npm run lint --workspaces"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "version": "44.0.0",
+  "files": {
+    "3aa3840edc3490c53561b0a5bb11407392795fc46f5fe19022c0a7485c982b8c": {
+      "displayName": "YouTubeTranscriptionApi Template",
+      "source": {
+        "path": "YouTubeTranscriptionApi.template.json",
+        "packaging": "file"
+      },
+      "destinations": {
+        "288761726519-us-east-1": {
+          "bucketName": "cdk-hnb659fds-assets-288761726519-us-east-1",
+          "objectKey": "3aa3840edc3490c53561b0a5bb11407392795fc46f5fe19022c0a7485c982b8c.json",
+          "region": "us-east-1",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::288761726519:role/cdk-hnb659fds-file-publishing-role-288761726519-us-east-1"
+        }
+      }
+    }
+  },
+  "dockerImages": {}
+}

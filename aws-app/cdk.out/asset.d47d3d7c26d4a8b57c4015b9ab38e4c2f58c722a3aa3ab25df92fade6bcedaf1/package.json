@@ -1,0 +1,11 @@
+{
+  "name": "lambda-functions",
+  "version": "1.0.0",
+  "description": "Lambda functions for YouTube transcription and RAG chat",
+  "main": "index.js",
+  "dependencies": {
+    "@aws-sdk/client-transcribe": "^3.0.0",
+    "@aws-sdk/client-s3": "^3.0.0",
+    "@aws-sdk/client-bedrock-runtime": "^3.0.0"
+  }
+}

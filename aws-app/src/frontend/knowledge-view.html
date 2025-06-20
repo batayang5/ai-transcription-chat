@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>知識ベース - AI文字起こし＆チャットアシスタント</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container-fluid">
+    <div class="row">
+      <!-- サイドバー -->
+      <div class="col-md-3 col-lg-2 sidebar">
+        <div class="d-flex flex-column p-3 text-white">
+          <a href="/" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-white text-decoration-none">
+            <i class="bi bi-robot me-2"></i>
+            <span class="fs-4">AI Assistant</span>
+          </a>
+          <hr>
+          <ul class="nav nav-pills flex-column mb-auto">
+            <li class="nav-item">
+              <a href="index.html" class="nav-link text-white" id="nav-home">
+                <i class="bi bi-house-door me-2"></i>
+                ホーム
+              </a>
+            </li>
+            <li>
+              <a href="index.html#transcribe-section" class="nav-link text-white" id="nav-transcribe">
+                <i class="bi bi-mic me-2"></i>
+                文字起こし
+              </a>
+            </li>
+            <li>
+              <a href="index.html#chat-section" class="nav-link text-white" id="nav-chat">
+                <i class="bi bi-chat-dots me-2"></i>
+                チャット
+              </a>
+            </li>
+            <li>
+              <a href="upload.html" class="nav-link text-white" id="nav-upload">
+                <i class="bi bi-cloud-upload me-2"></i>
+                アップロード
+              </a>
+            </li>
+            <li>
+              <a href="#" class="nav-link active" id="nav-knowledge">
+                <i class="bi bi-book me-2"></i>
+                知識ベース
+              </a>
+            </li>
+            <li>
+              <a href="index.html#settings-section" class="nav-link text-white" id="nav-settings">
+                <i class="bi bi-gear me-2"></i>
+                設定
+              </a>
+            </li>
+            <li>
+              <a href="bedrock-settings.html" class="nav-link text-white" id="nav-bedrock-settings">
+                <i class="bi bi-cloud me-2"></i>
+                Bedrock設定
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- メインコンテンツ -->
+      <div class="col-md-9 col-lg-10 main-content">
+        <div class="container py-4">
+          <h1 class="mb-4"><i class="bi bi-book"></i> 知識ベース</h1>
+          
+          <div class="row mb-4">
+            <div class="col-md-8">
+              <div class="input-group">
+                <input type="text" class="form-control" id="search-input" placeholder="知識ベースを検索...">
+                <button class="btn btn-primary" id="search-btn">
+                  <i class="bi bi-search"></i> 検索
+                </button>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <select class="form-select" id="filter-select">
+                <option value="all" selected>すべてのタイプ</option>
+                <option value="transcription">文字起こし</option>
+                <option value="chat">チャット</option>
+                <option value="document">ドキュメント</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="row">
+            <div class="col-md-8">
+              <!-- 知識リスト -->
+              <div class="card">
+                <div class="card-body">
+                  <h5 class="card-title">知識アイテム</h5>
+                  <div id="knowledge-list" class="list-group mt-3">
+                    <!-- 知識アイテムがここに表示されます -->
+                    <div class="text-center text-muted py-3" id="empty-message">
+                      知識アイテムがありません
+                    </div>
+                  </div>
+                  
+                  <!-- ページネーション -->
+                  <nav aria-label="Page navigation" class="mt-3">
+                    <ul class="pagination justify-content-center" id="pagination">
+                      <li class="page-item disabled">
+                        <a class="page-link" href="#" tabindex="-1" aria-disabled="true">前へ</a>
+                      </li>
+                      <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                      <li class="page-item disabled">
+                        <a class="page-link" href="#">次へ</a>
+                      </li>
+                    </ul>
+                  </nav>
+                </div>
+              </div>
+            </div>
+            
+            <div class="col-md-4">
+              <!-- 統計情報 -->
+              <div class="card mb-4">
+                <div class="card-body">
+                  <h5 class="card-title">統計情報</h5>
+                  <ul class="list-group list-group-flush">
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                      総アイテム数
+                      <span class="badge bg-primary rounded-pill" id="total-items">0</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                      文字起こし
+                      <span class="badge bg-info rounded-pill" id="transcription-count">0</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                      チャット
+                      <span class="badge bg-success rounded-pill" id="chat-count">0</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                      ドキュメント
+                      <span class="badge bg-warning rounded-pill" id="document-count">0</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                      合計サイズ
+                      <span id="total-size">0 KB</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                      最終更新
+                      <span id="last-updated">-</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              
+              <!-- アクション -->
+              <div class="card">
+                <div class="card-body">
+                  <h5 class="card-title">アクション</h5>
+                  <div class="d-grid gap-2">
+                    <button class="btn btn-outline-primary" id="export-btn">
+                      <i class="bi bi-download"></i> エクスポート
+                    </button>
+                    <button class="btn btn-outline-success" id="import-btn">
+                      <i class="bi bi-upload"></i> インポート
+                    </button>
+                    <button class="btn btn-outline-danger" id="clear-btn">
+                      <i class="bi bi-trash"></i> すべてクリア
+                    </button>
+                  </div>
+                  <input type="file" id="import-file" class="d-none" accept=".json">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- 知識詳細モーダル -->
+  <div class="modal fade" id="knowledge-modal" tabindex="-1" aria-labelledby="knowledge-modal-label" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="knowledge-modal-label">知識詳細</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label for="knowledge-title" class="form-label">タイトル</label>
+            <input type="text" class="form-control" id="knowledge-title">
+          </div>
+          <div class="mb-3">
+            <label for="knowledge-content" class="form-label">内容</label>
+            <textarea class="form-control" id="knowledge-content" rows="10"></textarea>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">メタデータ</label>
+            <div class="border p-2 bg-light" id="knowledge-metadata">
+              <!-- メタデータがここに表示されます -->
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-danger me-auto" id="delete-item-btn">削除</button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">閉じる</button>
+          <button type="button" class="btn btn-primary" id="save-item-btn">保存</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- アラートモーダル -->
+  <div class="modal fade" id="alert-modal" tabindex="-1" aria-labelledby="alert-modal-label" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="alert-modal-label">通知</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="alert-modal-body">
+          <!-- アラートメッセージがここに表示されます -->
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-primary" data-bs-dismiss="modal">OK</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="knowledge-base-bedrock.js"></script>
+  <script>
+    // DOM要素
+    const searchInput = document.getElementById('search-input');
+    const searchBtn = document.getElementById('search-btn');
+    const filterSelect = document.getElementById('filter-select');
+    const knowledgeList = document.getElementById('knowledge-list');
+    const emptyMessage = document.getElementById('empty-message');
+    const pagination = document.getElementById('pagination');
+    
+    // 統計情報
+    const totalItems = document.getElementById('total-items');
+    const transcriptionCount = document.getElementById('transcription-count');
+    const chatCount = document.getElementById('chat-count');
+    const documentCount = document.getElementById('document-count');
+    const totalSize = document.getElementById('total-size');
+    const lastUpdated = document.getElementById('last-updated');
+    
+    // アクションボタン
+    const exportBtn = document.getElementById('export-btn');
+    const importBtn = document.getElementById('import-btn');
+    const importFile = document.getElementById('import-file');
+    const clearBtn = document.getElementById('clear-btn');
+    
+    // モーダル
+    const knowledgeModal = new bootstrap.Modal(document.getElementById('knowledge-modal'));
+    const knowledgeTitle = document.getElementById('knowledge-title');
+    const knowledgeContent = document.getElementById('knowledge-content');
+    const knowledgeMetadata = document.getElementById('knowledge-metadata');
+    const deleteItemBtn = document.getElementById('delete-item-btn');
+    const saveItemBtn = document.getElementById('save-item-btn');
+    
+    const alertModal = new bootstrap.Modal(document.getElementById('alert-modal'));
+    const alertModalBody = document.getElementById('alert-modal-body');
+    
+    // 現在の状態
+    let currentItems = [];
+    let currentPage = 1;
+    let itemsPerPage = 10;
+    let currentItemId = null;
+    
+    // 初期化
+    document.addEventListener('DOMContentLoaded', () => {
+      // 知識アイテムを読み込む
+      loadKnowledgeItems();
+      
+      // 統計情報を更新
+      updateStats();
+      
+      // イベントリスナーを設定
+      setupEventListeners();
+    });
+    
+    // 知識アイテムを読み込む
+    function loadKnowledgeItems() {
+      const filter = filterSelect.value;
+      const query = searchInput.value.trim();
+      
+      let items = [];
+      
+      if (query) {
+        // 検索クエリがある場合は検索
+        items = window.knowledgeBase.search(query);
+      } else {
+        // すべてのアイテムを取得
+        items = window.knowledgeBase.getAllItems();
+      }
+      
+      // フィルタリング
+      if (filter !== 'all') {
+        items = items.filter(item => item.type === filter);
+      }
+      
+      // 日付でソート（新しい順）
+      items.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+      
+      // 現在のアイテムを更新
+      currentItems = items;
+      
+      // リストを表示
+      displayKnowledgeItems();
+    }
+    
+    // 知識アイテムを表示
+    function displayKnowledgeItems() {
+      // リストをクリア
+      knowledgeList.innerHTML = '';
+      
+      // アイテムがない場合
+      if (currentItems.length === 0) {
+        emptyMessage.classList.remove('d-none');
+        pagination.classList.add('d-none');
+        return;
+      }
+      
+      // アイテムがある場合
+      emptyMessage.classList.add('d-none');
+      
+      // ページネーション
+      const startIndex = (currentPage - 1) * itemsPerPage;
+      const endIndex = Math.min(startIndex + itemsPerPage, currentItems.length);
+      const pageItems = currentItems.slice(startIndex, endIndex);
+      
+      // アイテムを表示
+      pageItems.forEach(item => {
+        const listItem = document.createElement('a');
+        listItem.href = '#';
+        listItem.className = 'list-group-item list-group-item-action';
+        listItem.dataset.id = item.id;
+        
+        // アイテムタイプに応じたアイコン
+        let iconClass = 'bi-file-earmark-text';
+        let badgeClass = 'bg-secondary';
+        
+        if (item.type === 'transcription') {
+          iconClass = 'bi-mic';
+          badgeClass = 'bg-info';
+        } else if (item.type === 'chat') {
+          iconClass = 'bi-chat-dots';
+          badgeClass = 'bg-success';
+        } else if (item.type === 'document') {
+          iconClass = 'bi-file-earmark-text';
+          badgeClass = 'bg-warning';
+        }
+        
+        // 日付フォーマット
+        const date = new Date(item.timestamp);
+        const formattedDate = `${date.getFullYear()}/${(date.getMonth() + 1).toString().padStart(2, '0')}/${date.getDate().toString().padStart(2, '0')} ${date.getHours().toString().padStart(2, '0')}:${date.getMinutes().toString().padStart(2, '0')}`;
+        
+        listItem.innerHTML = `
+          <div class="d-flex w-100 justify-content-between">
+            <h5 class="mb-1">
+              <i class="bi ${iconClass} me-2"></i>
+              ${item.title}
+            </h5>
+            <small>${formattedDate}</small>
+          </div>
+          <p class="mb-1">${item.content.substring(0, 100)}${item.content.length > 100 ? '...' : ''}</p>
+          <div class="d-flex w-100 justify-content-between">
+            <small class="text-muted">
+              <span class="badge ${badgeClass}">${item.type}</span>
+              ${item.language ? `<span class="badge bg-secondary ms-1">${item.language}</span>` : ''}
+            </small>
+            <small class="text-muted">ID: ${item.id}</small>
+          </div>
+        `;
+        
+        // クリックイベント
+        listItem.addEventListener('click', (e) => {
+          e.preventDefault();
+          openKnowledgeModal(item.id);
+        });
+        
+        knowledgeList.appendChild(listItem);
+      });
+      
+      // ページネーションを更新
+      updatePagination();
+    }
+    
+    // ページネーションを更新
+    function updatePagination() {
+      const totalPages = Math.ceil(currentItems.length / itemsPerPage);
+      
+      if (totalPages <= 1) {
+        pagination.classList.add('d-none');
+        return;
+      }
+      
+      pagination.classList.remove('d-none');
+      pagination.innerHTML = '';
+      
+      // 前へボタン
+      const prevItem = document.createElement('li');
+      prevItem.className = `page-item ${currentPage === 1 ? 'disabled' : ''}`;
+      
+      const prevLink = document.createElement('a');
+      prevLink.className = 'page-link';
+      prevLink.href = '#';
+      prevLink.textContent = '前へ';
+      prevLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (currentPage > 1) {
+          currentPage--;
+          displayKnowledgeItems();
+        }
+      });
+      
+      prevItem.appendChild(prevLink);
+      pagination.appendChild(prevItem);
+      
+      // ページ番号
+      for (let i = 1; i <= totalPages; i++) {
+        const pageItem = document.createElement('li');
+        pageItem.className = `page-item ${i === currentPage ? 'active' : ''}`;
+        
+        const pageLink = document.createElement('a');
+        pageLink.className = 'page-link';
+        pageLink.href = '#';
+        pageLink.textContent = i;
+        pageLink.addEventListener('click', (e) => {
+          e.preventDefault();
+          currentPage = i;
+          displayKnowledgeItems();
+        });
+        
+        pageItem.appendChild(pageLink);
+        pagination.appendChild(pageItem);
+      }
+      
+      // 次へボタン
+      const nextItem = document.createElement('li');
+      nextItem.className = `page-item ${currentPage === totalPages ? 'disabled' : ''}`;
+      
+      const nextLink = document.createElement('a');
+      nextLink.className = 'page-link';
+      nextLink.href = '#';
+      nextLink.textContent = '次へ';
+      nextLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (currentPage < totalPages) {
+          currentPage++;
+          displayKnowledgeItems();
+        }
+      });
+      
+      nextItem.appendChild(nextLink);
+      pagination.appendChild(nextItem);
+    }
+    
+    // 統計情報を更新
+    function updateStats() {
+      const stats = window.knowledgeBase.getStats();
+      
+      totalItems.textContent = stats.totalItems;
+      transcriptionCount.textContent = stats.types.transcription || 0;
+      chatCount.textContent = stats.types.chat || 0;
+      documentCount.textContent = stats.types.document || 0;
+      
+      // サイズをフォーマット
+      totalSize.textContent = formatSize(stats.totalSize);
+      
+      // 最終更新日時
+      if (stats.lastUpdated) {
+        const date = new Date(stats.lastUpdated);
+        lastUpdated.textContent = date.toLocaleString();
+      } else {
+        lastUpdated.textContent = '-';
+      }
+    }
+    
+    // 知識詳細モーダルを開く
+    function openKnowledgeModal(id) {
+      const item = window.knowledgeBase.getItem(id);
+      
+      if (!item) {
+        showAlert('アイテムが見つかりません。', 'danger');
+        return;
+      }
+      
+      // 現在のアイテムIDを設定
+      currentItemId = id;
+      
+      // モーダルにデータを設定
+      knowledgeTitle.value = item.title;
+      knowledgeContent.value = item.content;
+      
+      // メタデータを表示
+      const metadata = { ...item };
+      delete metadata.title;
+      delete metadata.content;
+      delete metadata.id;
+      
+      knowledgeMetadata.innerHTML = `<pre>${JSON.stringify(metadata, null, 2)}</pre>`;
+      
+      // モーダルを表示
+      knowledgeModal.show();
+    }
+    
+    // イベントリスナーを設定
+    function setupEventListeners() {
+      // 検索
+      searchBtn.addEventListener('click', () => {
+        currentPage = 1;
+        loadKnowledgeItems();
+      });
+      
+      searchInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+          currentPage = 1;
+          loadKnowledgeItems();
+        }
+      });
+      
+      // フィルター
+      filterSelect.addEventListener('change', () => {
+        currentPage = 1;
+        loadKnowledgeItems();
+      });
+      
+      // エクスポート
+      exportBtn.addEventListener('click', exportKnowledge);
+      
+      // インポート
+      importBtn.addEventListener('click', () => {
+        importFile.click();
+      });
+      
+      importFile.addEventListener('change', importKnowledge);
+      
+      // クリア
+      clearBtn.addEventListener('click', clearKnowledge);
+      
+      // アイテム削除
+      deleteItemBtn.addEventListener('click', deleteCurrentItem);
+      
+      // アイテム保存
+      saveItemBtn.addEventListener('click', saveCurrentItem);
+    }
+    
+    // 知識ベースをエクスポート
+    function exportKnowledge() {
+      const items = window.knowledgeBase.getAllItems();
+      
+      if (items.length === 0) {
+        showAlert('エクスポートするアイテムがありません。');
+        return;
+      }
+      
+      const data = JSON.stringify(items, null, 2);
+      const blob = new Blob([data], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `knowledge-base-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      
+      showAlert('知識ベースをエクスポートしました。');
+    }
+    
+    // 知識ベースをインポート
+    function importKnowledge() {
+      const file = importFile.files[0];
+      
+      if (!file) {
+        return;
+      }
+      
+      const reader = new FileReader();
+      
+      reader.onload = (e) => {
+        try {
+          const items = JSON.parse(e.target.result);
+          
+          if (!Array.isArray(items)) {
+            throw new Error('Invalid format');
+          }
+          
+          let importedCount = 0;
+          
+          items.forEach(item => {
+            try {
+              // IDを削除して新しいIDを生成
+              const { id, ...newItem } = item;
+              window.knowledgeBase.addItem(newItem);
+              importedCount++;
+            } catch (error) {
+              console.error('Failed to import item:', error);
+            }
+          });
+          
+          // リストを更新
+          loadKnowledgeItems();
+          
+          // 統計情報を更新
+          updateStats();
+          
+          showAlert(`${importedCount}個のアイテムをインポートしました。`);
+        } catch (error) {
+          console.error('Import error:', error);
+          showAlert('インポートに失敗しました。ファイル形式が正しくありません。', 'danger');
+        }
+      };
+      
+      reader.readAsText(file);
+      
+      // ファイル選択をリセット
+      importFile.value = '';
+    }
+    
+    // 知識ベースをクリア
+    function clearKnowledge() {
+      if (confirm('すべての知識アイテムを削除します。この操作は元に戻せません。よろしいですか？')) {
+        // ローカルストレージから削除
+        localStorage.removeItem('ai_assistant_knowledge_base');
+        
+        // 知識ベースを再初期化
+        window.knowledgeBase = new KnowledgeBase();
+        
+        // リストを更新
+        loadKnowledgeItems();
+        
+        // 統計情報を更新
+        updateStats();
+        
+        showAlert('知識ベースをクリアしました。');
+      }
+    }
+    
+    // 現在のアイテムを削除
+    function deleteCurrentItem() {
+      if (!currentItemId) return;
+      
+      if (confirm('このアイテムを削除しますか？')) {
+        const success = window.knowledgeBase.deleteItem(currentItemId);
+        
+        if (success) {
+          // モーダルを閉じる
+          knowledgeModal.hide();
+          
+          // リストを更新
+          loadKnowledgeItems();
+          
+          // 統計情報を更新
+          updateStats();
+          
+          showAlert('アイテムを削除しました。');
+        } else {
+          showAlert('アイテムの削除に失敗しました。', 'danger');
+        }
+      }
+    }
+    
+    // 現在のアイテムを保存
+    function saveCurrentItem() {
+      if (!currentItemId) return;
+      
+      const updates = {
+        title: knowledgeTitle.value,
+        content: knowledgeContent.value
+      };
+      
+      const success = window.knowledgeBase.updateItem(currentItemId, updates);
+      
+      if (success) {
+        // モーダルを閉じる
+        knowledgeModal.hide();
+        
+        // リストを更新
+        loadKnowledgeItems();
+        
+        // 統計情報を更新
+        updateStats();
+        
+        showAlert('アイテムを更新しました。');
+      } else {
+        showAlert('アイテムの更新に失敗しました。', 'danger');
+      }
+    }
+    
+    // アラートを表示
+    function showAlert(message, type = 'success') {
+      alertModalBody.textContent = message;
+      alertModal.show();
+    }
+    
+    // サイズをフォーマット
+    function formatSize(bytes) {
+      if (bytes === 0) return '0 Bytes';
+      
+      const k = 1024;
+      const sizes = ['Bytes', 'KB', 'MB', 'GB', 'TB'];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      
+      return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+    }
+  </script>
+</body>
+</html>
